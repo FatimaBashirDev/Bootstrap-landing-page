@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biccas - Task Management Dashboard</title>
+    
+    <!-- Google Fonts: Inter & Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ============================================
+         NAVIGATION BAR
+    ============================================= -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top" id="mainNav">
+        <div class="container">
+            <!-- Logo -->
+            <a class="navbar-brand fw-bold" href="#">
+                <span class="logo-text">Biccas</span>
+            </a>
+            
+            <!-- Mobile Toggle Button -->
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <!-- Navbar Menu -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Product</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">FAQ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Blog</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">About Us</a>
+                    </li>
+                </ul>
+                
+                <!-- Auth Buttons -->
+                <div class="d-flex align-items-center gap-2">
+                    <a href="#" class="btn btn-link text-decoration-none login-btn">Login</a>
+                    <a href="#" class="btn btn-primary signup-btn">Sign Up</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================================
+         HERO SECTION
+    ============================================= -->
+    <section class="hero-section" id="hero">
+        <div class="container">
+            <div class="row align-items-center min-vh-100">
+                <!-- Left Column - Text Content -->
+                <div class="col-lg-6 order-2 order-lg-1">
+                    <div class="hero-content">
+                        <h1 class="hero-heading">
+                            We're here to <br> Increase your <br>Productivity
+                        </h1>
+                        <p class="hero-subheading">
+                            Let's make your work more organize and easily using the Taskio Dashboard with many of the latest featuresin managing work every day.
+                        </p>
+                        <div class="hero-buttons d-flex gap-3 flex-wrap">
+                            <a href="#" class="btn btn-primary btn-primary-hero">
+                                <i class="bi bi-stars me-2"></i>Try free trial
+                            </a>
+                            <a href="#" class="btn btn-secondary-hero">
+                                <i class="bi bi-play-circle me-2"></i>View Demo
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right Column - Hero Image with Floating Elements -->
+                <div class="col-lg-6 order-1 order-lg-2">
+                    <div class="hero-image-wrapper position-relative">
+                        <!-- Background Green Shape -->
+                        <div class="hero-bg-shape"></div>
+                        
+                        <!-- Green Trend Line Graph -->
+                        <div class="hero-graph">
+                            <svg viewBox="0 0 200 100" class="trend-line">
+                                <polyline 
+                                    fill="none" 
+                                    stroke="#4ECDC4" 
+                                    stroke-width="2" 
+                                    points="0,80 30,70 60,75 90,50 120,45 150,55 180,30 200,20"
+                                />
+                            </svg>
+                        </div>
+                        
+                        <!-- Main Person Image -->
+                        <!-- Placeholder: images/hero-person.jpg -->
+                        <div class="hero-main-image">
+                            <img src="images/hero.png" alt="Young man in black hoodie with glasses" class="img-fluid" onerror="this.src='https://placehold.co/400x500/1a1a1a/4ECDC4?text=Hero+Person'">
+                        </div>
+                        
+                        <!-- Floating Element: Top Left - Send Money Card -->
+                        <div class="floating-card card-send-amount">
+                            <div class="d-flex align-items-center gap-2">
+                                <div class="send-icon">
+                                    <i class="bi bi-arrow-up-right"></i>
+                                </div>
+                                <div>
+                                    <p class="mb-0 small text-muted">Enter amount</p>
+                                    <p class="mb-0 fw-bold">$450.00</p>
+                                </div>
+                                <button class="btn btn-sm btn-send">Send</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Floating Element: Left Side - Purple Checkmark -->
+                        <div class="floating-icon icon-check">
+                            <!-- Placeholder: images/icon-check.svg -->
+                            <img src="images/icon-check.svg" alt="Check" class="img-fluid" onerror="this.style.display='none'">
+                            <i class="bi bi-check-lg"></i>
+                        </div>
+                        
+                        <!-- Floating Element: Right Side - Credit Card -->
+                        <div class="floating-card card-debit">
+                            <!-- Placeholder: images/card-debit.png -->
+                            <div class="debit-card">
+                                <div class="debit-chip">
+                                    <img src="https://placehold.co/40x30/4ECDC4/fff?text=chip" alt="Chip" class="img-fluid">
+                                </div>
+                                <div class="debit-number">
+                                    <span class="text-white">****</span> <span class="text-white">1234</span>
+                                </div>
+                                <div class="debit-expiry">
+                                    <span class="text-white">09/25</span>
+                                </div>
+                                <div class="debit-card-image">
+                                    <img src="https://placehold.co/50x30/1a1a1a/4ECDC4?text=VISA" alt="Visa" class="img-fluid">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Floating Element: Bottom Left - Total Income Card -->
+                        <div class="floating-card card-income">
+                            <div class="d-flex align-items-center gap-2">
+                                <div class="income-icon">
+                                    <i class="bi bi-pie-chart-fill"></i>
+                                </div>
+                                <div>
+                                    <p class="mb-0 small text-muted">Total Income</p>
+                                    <p class="mb-0 fw-bold text-success">$245.00</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Floating Element: Top Right - Yellow Notification -->
+                        <div class="floating-icon icon-notification">
+                            <!-- Placeholder: images/icon-notification.svg -->
+                            <img src="images/icon-notification.svg" alt="Notification" class="img-fluid" onerror="this.style.display='none'">
+                            <i class="bi bi-bell-fill"></i>
+                        </div>
+                        
+                        <!-- Floating Element: Bottom Right - Orange Calendar -->
+                        <div class="floating-icon icon-calendar">
+                            <!-- Placeholder: images/icon-calendar.svg -->
+                            <img src="images/icon-calendar.svg" alt="Calendar" class="img-fluid" onerror="this.style.display='none'">
+                            <i class="bi bi-calendar3-fill"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         FEATURES SECTION
+    ============================================= -->
+    <section class="features-section" id="features">
+        <div class="container">
+            <div class="row align-items-center">
+                <!-- Left Column - Text Content -->
+                <div class="col-lg-5 order-2 order-lg-1">
+                    <div class="features-content">
+                        <h2 class="features-heading">How we support our partner all over the world</h2>
+                        <p class="features-description">
+                            SaaS become a common delivery model for many business application, Including office software, messaging software, payroll processing software, DBMS software, management software
+                        </p>
+                        
+                        <!-- Rating Cards -->
+                        <div class="row g-3 mt-4">
+                            <div class="col-12 col-sm-6">
+                                <div class="rating-card">
+                                    <div class="rating-stars">
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                    </div>
+                                    <p class="rating-text">4.9 / 5 rating</p>
+                                    <p class="rating-company">databricks</p>
+                                </div>
+                            </div>
+                            <div class="col-12 col-sm-6">
+                                <div class="rating-card">
+                                    <div class="rating-stars">
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-half"></i>
+                                    </div>
+                                    <p class="rating-text">4.8 / 5 rating</p>
+                                    <p class="rating-company">Chainalysis</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right Column - Feature Card -->
+                <div class="col-lg-7 order-1 order-lg-2">
+                    <div class="feature-card-main">
+                        <!-- Feature Item 1: Publishing -->
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <!-- Placeholder: images/icon-publishing.svg -->
+                                <i class="bi bi-heart-pulse"></i>
+                            </div>
+                            <div class="feature-text">
+                                <h3 class="feature-title">Publishing</h3>
+                                <p class="feature-description">Plan, collaborate, and publishing your content that drives meaningful engagement and growth for your brand</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Feature Item 2: Analytics -->
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <!-- Placeholder: images/icon-analytics.svg -->
+                                <i class="bi bi-pie-chart"></i>
+                            </div>
+                            <div class="feature-text">
+                                <h3 class="feature-title">Analytics</h3>
+                                <p class="feature-description">Analyze your performance and create gorgeous report</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Feature Item 3: Engagement -->
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <!-- Placeholder: images/icon-engagement.svg -->
+                                <i class="bi bi-calendar-event"></i>
+                            </div>
+                            <div class="feature-text">
+                                <h3 class="feature-title">Engagement</h3>
+                                <p class="feature-description">Quickly navigate you and engage with your audience</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         FEATURES SHOWCASE SECTION
+    ============================================= -->
+    <section class="features-showcase-section">
+        <div class="container">
+            <!-- Section Header -->
+            <div class="features-showcase-header d-flex justify-content-between align-items-start flex-wrap">
+                <div class="header-left">
+                    <h2 class="showcase-heading">Our Features you cab get</h2>
+                </div>
+                <div class="header-right d-flex align-items-start gap-4 flex-wrap">
+                    <p class="showcase-description">We offer a variety of interesting features that you can help increase yor productivity at work and manage your projct easly</p>
+                    <a href="#" class="btn btn-get-started">Get Started</a>
+                </div>
+            </div>
+            
+            <!-- Feature Cards -->
+            <div class="row g-4 mt-4">
+                <!-- Card 1: Collaboration Teams -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="showcase-card h-100">
+                        <div class="showcase-illustration">
+                            <!-- Replace with your collaboration team illustration -->
+                            <img src="images/feature1.png" alt="Collaboration Teams" class="img-fluid" onerror="this.style.display='none'">
+                        </div>
+                        <h3 class="showcase-card-title">
+                            Collboration Teams
+                            <span class="badge-affiliate">Affre</span>
+                        </h3>
+                        <p class="showcase-card-description">Here you can handle projects together with team virtually</p>
+                    </div>
+                </div>
+                
+                <!-- Card 2: Cloud Storage -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="showcase-card h-100">
+                        <div class="showcase-illustration">
+                            <!-- Replace with your cloud storage illustration -->
+                            <img src="images/feature2.png" alt="Cloud Storage" class="img-fluid" onerror="this.style.display='none'">
+                        </div>
+                        <h3 class="showcase-card-title">Cloud Storage</h3>
+                        <p class="showcase-card-description">No need to worry about storage because we provide storage up to 2 TB</p>
+                    </div>
+                </div>
+                
+                <!-- Card 3: Daily Analytics -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="showcase-card h-100">
+                        <div class="showcase-illustration">
+                            <!-- Replace with your analytics illustration -->
+                            <img src="images/feature3.png" alt="Daily Analytics" class="img-fluid" onerror="this.style.display='none'">
+                        </div>
+                        <h3 class="showcase-card-title">Daily Analytics</h3>
+                        <p class="showcase-card-description">We always provide useful informatin to make it easier for you every day</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         LOGO SECTION
+    ============================================= -->
+    <section class="logo-section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="logo-heading">More than 25,000 teams use Collabs</h2>
+            </div>
+            <div class="row justify-content-center align-items-center g-4">
+                <div class="col-6 col-md-4 col-lg-2 text-center">
+                    <!-- Placeholder: images/logo-unsplash.png -->
+                    <img src="images/Group1.svg" alt="Unsplash" class="company-logo img-fluid" onerror="this.src='https://placehold.co/120x40/6b7280/fff?text=Unsplash'">
+                </div>
+                <div class="col-6 col-md-4 col-lg-2 text-center">
+                    <!-- Placeholder: images/logo-notion.png -->
+                    <img src="images/Group2.svg" alt="Notion" class="company-logo img-fluid" onerror="this.src='https://placehold.co/120x40/6b7280/fff?text=Notion'">
+                </div>
+                <div class="col-6 col-md-4 col-lg-2 text-center">
+                    <!-- Placeholder: images/logo-intercom.png -->
+                    <img src="images/Group3.svg" alt="Intercom" class="company-logo img-fluid" onerror="this.src='https://placehold.co/120x40/6b7280/fff?text=INTERCOM'">
+                </div>
+                <div class="col-6 col-md-4 col-lg-2 text-center">
+                    <!-- Placeholder: images/logo-descript.png -->
+                    <img src="images/Group4.svg" alt="Descript" class="company-logo img-fluid" onerror="this.src='https://placehold.co/120x40/6b7280/fff?text=descript'">
+                </div>
+                <div class="col-6 col-md-4 col-lg-2 text-center">
+                    <!-- Placeholder: images/logo-grammarly.png -->
+                    <img src="images/Group5.svg" alt="Grammarly" class="company-logo img-fluid" onerror="this.src='https://placehold.co/120x40/6b7280/fff?text=grammarly'">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         PRICING PLANS SECTION
+    ============================================= -->
+    <section class="pricing-section">
+        <div class="container">
+            <!-- Section Header -->
+            <div class="pricing-header text-center">
+                <h2 class="pricing-heading">Choose Plan That's Right For You</h2>
+                <p class="pricing-description">Choose plan that works best for you, feel free to contact us</p>
+            </div>
+            
+            <!-- Billing Toggle -->
+            <div class="billing-toggle d-flex justify-content-center">
+                <div class="toggle-container">
+                    <button class="toggle-btn toggle-monthly">Bil Monthly</button>
+                    <button class="toggle-btn toggle-yearly active">Bil Yearly</button>
+                </div>
+            </div>
+            
+            <!-- Pricing Cards -->
+            <div class="row g-4 mt-4">
+                <!-- Card 1: Free Plan -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="pricing-card h-100">
+                        <div class="pricing-card-header">
+                            <h3 class="plan-name">Free</h3>
+                            <p class="plan-tagline">Have a go and test your superpowers</p>
+                        </div>
+                        <div class="plan-price">
+                            <span class="price-currency">$</span>
+                            <span class="price-amount">0</span>
+                        </div>
+                        <ul class="pricing-features">
+                            <li><i class="bi bi-check-circle-fill"></i> 2 Users</li>
+                            <li><i class="bi bi-check-circle-fill"></i> 2 Files</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Public Share & Comments</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Chat Support</li>
+                            <li><i class="bi bi-check-circle-fill"></i> New income apps</li>
+                        </ul>
+                        <a href="#" class="btn btn-outline-pricing w-100">Signup for free</a>
+                    </div>
+                </div>
+                
+                <!-- Card 2: Pro Plan (Featured) -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="pricing-card pricing-card-pro h-100">
+                        <div class="pricing-card-header">
+                            <h3 class="plan-name">Pro</h3>
+                            <p class="plan-tagline">Experiment the power of infinite possibilities</p>
+                        </div>
+                        <div class="plan-price">
+                            <span class="price-currency">$</span>
+                            <span class="price-amount">8</span>
+                        </div>
+                        <span class="badge-save">Save $50 a year</span>
+                        <div class="pro-features-box">
+                            <ul class="pricing-features">
+                                <li><i class="bi bi-check-circle-fill" ></i> 4 Users</li>
+                                <li><i class="bi bi-check-circle-fill"></i> All apps</li>
+                                <li><i class="bi bi-check-circle-fill"></i> Unlimited editable exports</li>
+                                <li><i class="bi bi-check-circle-fill"></i> Folders and collaboration</li>
+                                <li><i class="bi bi-check-circle-fill"></i> All incoming apps</li>
+                            </ul>
+                            <a href="#" class="btn btn-primary-pricing w-100">Go to pro</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Card 3: Business Plan -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="pricing-card h-100">
+                        <div class="pricing-card-header">
+                            <h3 class="plan-name">Business</h3>
+                            <p class="plan-tagline">Unveil new superpowers and join the Design League</p>
+                        </div>
+                        <div class="plan-price">
+                            <span class="price-currency">$</span>
+                            <span class="price-amount">16</span>
+                        </div>
+                        <ul class="pricing-features">
+                            <li><i class="bi bi-check-circle-fill"></i> All the features of pro plan</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Account success Manager</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Single Sign-On (SSO)</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Co-conception pogram</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Collaboration-Soon</li>
+                        </ul>
+                        <a href="#" class="btn btn-outline-pricing w-100">Goto Business</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         TESTIMONIAL SECTION
+    ============================================= -->
+    <section class="testimonial-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <!-- Left Column - Testimonial -->
+                <div class="col-lg-6 order-2 order-lg-1">
+                    <div class="testimonial-content">
+                        <h2 class="testimonial-heading">People are Saying About DoWhith</h2>
+                        <p class="testimonial-description">Everything you need to accept to payment and grow your money of manage anywhere on planet</p>
+                        
+                        <div class="quote-mark">"</div>
+                        <p class="testimonial-text">I am very helped by this E-wallet application, my days are very easy to use this application and its very helpful in my life, even I can pay a short time 😊</p>
+                        <p class="testimonial-author">_ Aria Zinanrio</p>
+                        
+                        <!-- User Avatars -->
+                        <div class="user-avatars">
+                            <img src="images/Ellipse55 (1).svg" alt="User 1" class="avatar" onerror="this.src='https://placehold.co/56x56/4ECDC4/fff?text=U1'">
+                            <img src="images/Ellipse55 (2).svg" alt="User 2" class="avatar" onerror="this.src='https://placehold.co/56x56/4ECDC4/fff?text=U2'">
+                            <img src="images/Ellipse55 (3).svg" alt="User 3" class="avatar" onerror="this.src='https://placehold.co/56x56/4ECDC4/fff?text=U3'">
+                            <img src="images/Ellipse55 (4).svg" alt="User 4" class="avatar" onerror="this.src='https://placehold.co/56x56/4ECDC4/fff?text=U4'">
+                            <div class="play-button">
+                                <i class="bi bi-play-fill"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right Column - Contact Form -->
+                <div class="col-lg-6 order-1 order-lg-2">
+                    <div class="contact-form-card">
+                        <div class="form-icon">
+                            <i class="bi bi-database"></i>
+                        </div>
+                        <h3 class="form-heading">Get Started</h3>
+                        <form class="contact-form">
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" class="form-control" placeholder="Enter your email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Message</label>
+                                <textarea id="message" class="form-control" rows="4" placeholder="What are you say ?" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-submit-form w-100">Request Demo</button>
+                            <a href="#" class="link-alternative">or Start Free Trial</a>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         FOOTER SECTION
+    ============================================= -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="row">
+                <!-- Left Column - Brand & Newsletter -->
+                <div class="col-lg-4 mb-5 mb-lg-0">
+                    <div class="footer-brand">
+                        <a href="#" class="footer-logo">Biccas</a>
+                        <p class="footer-tagline">Get started noew try our product</p>
+                        
+                        <div class="newsletter-form">
+                            <input type="email" class="newsletter-input" placeholder="Enter your email here">
+                            <button type="submit" class="newsletter-btn">
+                                <i class="bi bi-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right Columns - Footer Links -->
+                <div class="col-lg-8">
+                    <div class="row">
+                        <!-- Column 1 - Support -->
+                        <div class="col-6 col-md-4">
+                            <h4 class="footer-column-title">Support</h4>
+                            <ul class="footer-links">
+                                <li><a href="#">Help centre</a></li>
+                                <li><a href="#">Account information</a></li>
+                                <li><a href="#">About</a></li>
+                                <li><a href="#">Contact us</a></li>
+                            </ul>
+                        </div>
+                        
+                        <!-- Column 2 - Help and Solution -->
+                        <div class="col-6 col-md-4">
+                            <h4 class="footer-column-title">Help and Solution</h4>
+                            <ul class="footer-links">
+                                <li><a href="#">Talk to support</a></li>
+                                <li><a href="#">Support docs</a></li>
+                                <li><a href="#">System status</a></li>
+                                <li><a href="#">Covid responde</a></li>
+                            </ul>
+                        </div>
+                        
+                        <!-- Column 3 - Product -->
+                        <div class="col-6 col-md-4">
+                            <h4 class="footer-column-title">Product</h4>
+                            <ul class="footer-links">
+                                <li><a href="#">Update</a></li>
+                                <li><a href="#">Security</a></li>
+                                <li><a href="#">Beta test</a></li>
+                                <li><a href="#">Pricing product</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Bottom Bar -->
+            <div class="footer-bottom">
+                <p class="copyright">&copy; 2022 Biccas Inc. Copyright and rights reserved</p>
+                <div class="footer-legal">
+                    <a href="#">Terms and Conditions</a>
+                    <span> · </span>
+                    <a href="#">Privacy Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5.3 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="js/script.js"></script>
+</body>
+</html>
+
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5.3 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="js/script.js"></script>
+</body>
+</html>
